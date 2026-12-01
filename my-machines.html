@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমার মেশিনসমূহ - SPIDER CNC</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#071426;color:white;font-family:Arial,sans-serif}
+.wrap{max-width:760px;margin:20px auto}
+h1{color:#f5c451;text-align:center}
+.card{background:#142b43;border:1px solid #35516d;padding:16px;border-radius:14px;margin:15px 0}
+.item{background:#0c2035;border:1px solid #35516d;padding:15px;border-radius:12px;margin:15px 0}
+img{width:100%;max-height:230px;object-fit:contain;background:white;border-radius:10px}
+button,.btn{display:inline-block;padding:11px 16px;border:0;border-radius:8px;background:#f5c451;color:#152238;font-weight:bold;text-decoration:none;margin:5px;cursor:pointer}
+.delete{background:#d94343;color:white}
+.price{color:#f5c451;font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>SPIDER CNC</h1>
+<div class="card">
+<h3>আমার মেশিনসমূহ</h3>
+<a class="btn" href="admin.html">← অ্যাডমিন প্যানেলে ফিরুন</a>
+<div id="machineList"></div>
+</div>
+</div>
+<script>
+const KEY="spidercncMachines";
+let machines=JSON.parse(localStorage.getItem(KEY)||"[]");
+const list=document.getElementById("machineList");
+function render(){
+ list.innerHTML="";
+ if(!machines.length){
+  list.textContent="এখনো কোনো মেশিন যোগ করা হয়নি।";
+  return;
+ }
+ machines.forEach((m,i)=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const title=document.createElement("h3");
+  title.textContent=m.adTitle||m.name||"মেশিন";
+  div.appendChild(title);
+  if(m.photo){
+   const img=document.createElement("img");
+   img.src=m.photo;
+   img.alt=m.name||"মেশিন";
+   div.appendChild(img);
+  }
+  const info=document.createElement("p");
+  info.textContent="ক্যাটাগরি: "+(m.category||"অন্যান্য মেশিন")+" | মডেল: "+(m.model||"নেই");
+  div.appendChild(info);
+  const price=document.createElement("p");
+  price.className="price";
+  price.textContent=m.price||"দাম জানতে যোগাযোগ করুন";
+  div.appendChild(price);
+  const detail=document.createElement("p");
+  detail.textContent=(m.adText||"")+"\n"+(m.details||"");
+  div.appendChild(detail);
+  const edit=document.createElement("a");
+  edit.className="btn";
+  edit.href="admin.html?edit="+i;
+  edit.textContent="এডিট";
+  div.appendChild(edit);
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="ডিলিট";
+  del.onclick=()=>{
+   if(confirm("এই মেশিনটি মুছে ফেলবেন?")){
+    machines.splice(i,1);
+    localStorage.setItem(KEY,JSON.stringify(machines));
+    render();
+   }
+  };
+  div.appendChild(del);
+  list.appendChild(div);
+ });
+}
+render();
+</script>
+</body>
+</html>

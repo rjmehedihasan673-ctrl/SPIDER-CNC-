@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPIDER CNC - Login</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:100%;max-width:390px;background:#171717;border:1px solid #b58a20;border-radius:16px;padding:28px 22px;box-shadow:0 0 25px #b58a2030}
+.logo{text-align:center;color:#e8c45c;font-size:27px;font-weight:bold}
+.sub{text-align:center;color:#aaa;margin:8px 0 28px}
+h2{text-align:center;color:#e8c45c}
+label{display:block;margin:15px 0 7px}
+input{width:100%;padding:13px;border:1px solid #555;border-radius:8px;background:#252525;color:white;font-size:16px}
+button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:8px;background:linear-gradient(135deg,#f3d77c,#b58a20);font-size:17px;font-weight:bold}
+.bottom{text-align:center;margin-top:22px;color:#bbb}
+a{color:#f1cf68;text-decoration:none;font-weight:bold}
+.home{text-align:center;margin-top:20px}
+#message{color:#f1cf68;text-align:center;margin-top:15px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">🕷 SPIDER CNC</div>
+<div class="sub">CNC Solution for Better Tomorrow</div>
+<h2>লগইন করুন</h2>
+<form id="loginForm">
+<label>ইমেইল</label>
+<input id="email" type="email" placeholder="আপনার ইমেইল লিখুন" required>
+<label>পাসওয়ার্ড</label>
+<input id="password" type="password" placeholder="আপনার পাসওয়ার্ড" required>
+<button id="loginBtn" type="submit">লগইন</button>
+</form>
+<div id="message"></div>
+<div class="bottom">এখনো অ্যাকাউন্ট নেই?<br><a href="register.html">রেজিস্ট্রেশন করুন</a></div>
+<div class="home"><a href="index.html">← হোমপেজে ফিরে যান</a></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://fvcdatmtwcbkmrteyirz.supabase.co";
+const SUPABASE_KEY="sb_publishable_Ki67pHJTHlL07vgW3lxGZA_96TeZ8FG";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+document.getElementById("loginForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const msg=document.getElementById("message");
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;btn.textContent="অপেক্ষা করুন...";
+ msg.textContent="লগইন করা হচ্ছে...";
+ const {data,error}=await db.auth.signInWithPassword({
+  email:document.getElementById("email").value.trim(),
+  password:document.getElementById("password").value
+ });
+ btn.disabled=false;btn.textContent="লগইন";
+ if(error){msg.textContent="লগইন হয়নি: "+error.message;return;}
+ msg.textContent="লগইন সফল হয়েছে!";
+ if(data.user.id==="9a5b6bb0-29b9-4711-8bf5-f1c736946336"){
+  window.location.href="admin.html";
+ }else{
+  window.location.href="index.html";
+ }
+});
+</script>
+</body>
+</html>

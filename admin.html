@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPIDER CNC Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif;padding:18px}
+.wrap{max-width:650px;margin:auto}
+h1{color:#d6ad45;text-align:center}
+.card{background:#222;padding:18px;border-radius:12px;margin:15px 0}
+input,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #555;border-radius:7px;background:#333;color:white}
+button{padding:11px 16px;border:0;border-radius:7px;background:#d6ad45;color:#111;font-weight:bold;margin:4px;cursor:pointer}
+.delete{background:#b83232;color:white}
+.item{border:1px solid #555;padding:12px;border-radius:9px;margin:12px 0}
+.item img{width:100%;max-height:180px;object-fit:contain}
+small{color:#bbb}
+</style>
+<style>
+body{background:linear-gradient(145deg,#071426,#102b49);color:#f1f5f9;font-family:Arial,sans-serif;padding:15px}
+.wrap{max-width:760px;margin:25px auto}
+h1{color:#f5c451;font-size:30px;letter-spacing:2px}
+.card{background:#142b43;border:1px solid #294765;padding:22px;border-radius:18px;margin:20px 0;box-shadow:0 8px 25px #0005}
+.card h3{color:#f5c451}
+input,textarea{width:100%;padding:14px;margin:8px 0 16px;border:1px solid #42617e;border-radius:10px;background:#0b1d30;color:white;font-size:15px}
+label{color:#dbeafe;font-weight:bold}
+button{padding:12px 19px;border:0;border-radius:10px;background:linear-gradient(135deg,#f5c451,#d99b24);color:#152238;font-weight:bold;margin:5px;cursor:pointer}
+button.delete{background:#d94343;color:white}
+.item{background:#0c2035;border:1px solid #35516d;padding:16px;border-radius:14px;margin:14px 0}
+.item h3{color:#f5c451}
+.item img{width:100%;max-height:230px;object-fit:contain;background:#fff;border-radius:10px}
+small{color:#b8c9dc}
+#pinGate>div{background:#142b43!important;border:1px solid #f5c451;box-shadow:0 10px 35px #0009}
+#pinGate h2{letter-spacing:2px}
+@media(max-width:480px){body{padding:10px}.wrap{margin:12px auto}h1{font-size:25px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<div id="pinGate" style="position:fixed;inset:0;background:#071426;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px">
+<div style="background:#142b43;padding:25px;border:1px solid #f5c451;border-radius:15px;width:100%;max-width:380px;text-align:center">
+<h2 style="color:#f5c451">🕷 SPIDER CNC</h2>
+<h3>Admin লগইন</h3>
+<form id="adminLoginForm">
+<input id="adminEmail" type="email" placeholder="Admin ইমেইল" required style="width:100%;padding:13px;margin:8px 0;background:#0b1d30;color:white;border:1px solid #42617e;border-radius:8px">
+<input id="adminPassword" type="password" placeholder="পাসওয়ার্ড" required style="width:100%;padding:13px;margin:8px 0;background:#0b1d30;color:white;border:1px solid #42617e;border-radius:8px">
+<button id="adminLoginBtn" type="submit">লগইন করুন</button>
+</form>
+<p id="adminLoginMessage"></p>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const ADMIN_URL="https://fvcdatmtwcbkmrteyirz.supabase.co";
+const ADMIN_KEY="sb_publishable_Ki67pHJTHlL07vgW3lxGZA_96TeZ8FG";
+const adminDB=window.supabase.createClient(ADMIN_URL,ADMIN_KEY);
+const ADMIN_UID="9a5b6bb0-29b9-4711-8bf5-f1c736946336";
+
+async function checkAdminSession(){
+ const {data,error}=await adminDB.auth.getSession();
+ if(error || !data.session || data.session.user.id!==ADMIN_UID){
+  if(data.session) await adminDB.auth.signOut();
+  document.getElementById("pinGate").style.display="flex";
+  return;
+ }
+ document.getElementById("pinGate").remove();
+}
+
+document.getElementById("adminLoginForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const msg=document.getElementById("adminLoginMessage");
+ const btn=document.getElementById("adminLoginBtn");
+ btn.disabled=true;
+ btn.textContent="অপেক্ষা করুন...";
+ msg.textContent="লগইন হচ্ছে...";
+ const {data,error}=await adminDB.auth.signInWithPassword({
+  email:document.getElementById("adminEmail").value.trim(),
+  password:document.getElementById("adminPassword").value
+ });
+ btn.disabled=false;
+ btn.textContent="লগইন করুন";
+ if(error){
+  msg.textContent="লগইন হয়নি: "+error.message;
+  return;
+ }
+ if(data.user.id!==ADMIN_UID){
+  await adminDB.auth.signOut();
+  msg.textContent="এই অ্যাকাউন্টের Admin অনুমতি নেই।";
+  return;
+ }
+ document.getElementById("pinGate").remove();
+});
+checkAdminSession();
+</script>
+
+<div class="wrap">
+<h1>SPIDER CNC</h1>
+<p style="text-align:center">মেশিন ম্যানেজমেন্ট প্যানেল</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0">
+<button type="button" id="showAdd">নতুন মেশিন যোগ করুন</button>
+<button type="button" id="showMachines">আমার মেশিনসমূহ</button>
+</div>
+
+<div class="card addPagePart">
+<h3 id="formTitle">নতুন মেশিন যোগ করুন</h3>
+<form id="machineForm">
+<label>মেশিনের নাম</label>
+<input id="name" required placeholder="যেমন: CNC Router">
+<label>মেশিনের ক্যাটাগরি</label>
+<select id="category" required style="width:100%;padding:14px;margin:8px 0 16px;background:#0b1d30;color:white;border-radius:10px"></select>
+
+<label>মডেল</label>
+<input id="model" placeholder="মডেল লিখুন">
+<label>মেশিনের লোকেশন</label>
+<input id="location" placeholder="যেমন: ঢাকা">
+
+<label>মেশিনের অবস্থা</label>
+<select id="condition">
+<option value="সম্পূর্ণ নতুন">সম্পূর্ণ নতুন</option>
+<option value="ব্যবহৃত">ব্যবহৃত</option>
+<option value="রিফারবিশড">রিফারবিশড</option>
+</select>
+
+<label>X অক্ষের মাপ (mm)</label>
+<input id="sizeX" placeholder="যেমন: 1400">
+
+<label>Y অক্ষের মাপ (mm)</label>
+<input id="sizeY" placeholder="যেমন: 2500">
+
+<label>Z অক্ষের মাপ (mm)</label>
+<input id="sizeZ" placeholder="যেমন: 300">
+
+<label>মেশিনের ওজন (kg)</label>
+<input id="weight" placeholder="ওজন লিখুন">
+
+<label>স্পিন্ডেলের RPM</label>
+<input id="rpm" placeholder="যেমন: 18000">
+
+<label>ভিডিও লিংক</label>
+<input id="videoUrl" placeholder="YouTube ভিডিও লিংক">
+
+<label>বিক্রয় মূল্য (টাকা)</label>
+<input id="price" placeholder="যেমন: ১৩,০০,০০০ টাকা">
+
+<label>বিজ্ঞাপনের শিরোনাম</label>
+<input id="adTitle" placeholder="যেমন: উন্নতমানের CNC Router মেশিন বিক্রয়">
+
+<label>বিজ্ঞাপনের বিস্তারিত লেখা</label>
+<textarea id="adText" rows="4" placeholder="মেশিনের সুবিধা, ওয়ারেন্টি ও বিক্রির তথ্য লিখুন"></textarea>
+
+<label>মেশিনের স্পেসিফিকেশন ও কারিগরি তথ্য</label>
+<textarea id="details" rows="4" placeholder="মেশিনের বিস্তারিত লিখুন"></textarea>
+
+<label>মেশিনের ছবি</label>
+<input id="photo" type="file" accept="image/*">
+<small>ছবি না দিলেও মেশিন যোগ করা যাবে।</small>
+
+<button type="submit">মেশিন সেভ করুন</button>
+<button type="button" id="cancel" style="display:none">এডিট বাতিল</button>
+</form>
+</div>
+
+<div class="card addPagePart">
+<h3>নিজের মতো ক্যাটাগরি তৈরি করুন</h3>
+<label>নতুন ক্যাটাগরির নাম</label>
+<input id="newCategory" placeholder="যেমন: CNC Router">
+<button type="button" id="addCategory">ক্যাটাগরি যোগ করুন</button>
+<div id="categoryList"></div>
+</div>
+
+<div class="card" id="machinesPage" style="display:none">
+<h3>আমার মেশিনসমূহ</h3>
+<div id="machineList"></div>
+</div>
+</div>
+</div>
+
+<script>
+const KEY="spidercncMachines";
+let machines=JSON.parse(localStorage.getItem(KEY)||"[]");
+let editing=null;
+let selectedPhoto="";
+const CATKEY="spidercncCategories";
+let categories=JSON.parse(localStorage.getItem(CATKEY)||"null")||["CNC Router","CO₂ Laser Machine","Glass Cutting Machine","VMC Machine","অন্যান্য মেশিন"];
+machines.forEach(m=>{if(!m.category)m.category="অন্যান্য মেশিন";});
+if(!categories.includes("অন্যান্য মেশিন"))categories.push("অন্যান্য মেশিন");
+
+const $=id=>document.getElementById(id);
+
+function renderCategories(){
+ const select=$("category");
+ select.innerHTML="";
+ categories.forEach(c=>{
+  const option=document.createElement("option");
+  option.value=c;
+  option.textContent=c;
+  select.appendChild(option);
+ });
+
+ const list=$("categoryList");
+ list.innerHTML="";
+
+ categories.forEach(c=>{
+  const row=document.createElement("div");
+  row.style.display="flex";
+  row.style.alignItems="center";
+  row.style.justifyContent="space-between";
+  row.style.gap="10px";
+  row.style.padding="8px";
+  row.style.borderBottom="1px solid #ddd";
+
+  const name=document.createElement("span");
+  name.textContent=c;
+  row.appendChild(name);
+
+  const menu=document.createElement("details");
+  const dots=document.createElement("summary");
+  dots.textContent="⋮";
+  dots.style.cursor="pointer";
+  dots.style.fontSize="25px";
+  menu.appendChild(dots);
+
+  const edit=document.createElement("button");
+  edit.type="button";
+  edit.textContent="✏️ এডিট";
+  edit.onclick=()=>{
+   const updated=prompt("নতুন ক্যাটাগরির নাম লিখুন:",c);
+   if(updated===null)return;
+   const value=updated.trim();
+   if(!value){alert("ক্যাটাগরির নাম খালি রাখা যাবে না।");return;}
+   if(value!==c && categories.includes(value)){
+    alert("এই ক্যাটাগরি আগে থেকেই আছে।");
+    return;
+   }
+   categories=categories.map(x=>x===c?value:x);
+   machines.forEach(m=>{if(m.category===c)m.category=value;});
+   localStorage.setItem(CATKEY,JSON.stringify(categories));
+   localStorage.setItem(KEY,JSON.stringify(machines));
+   renderCategories();
+   render();
+  };
+  menu.appendChild(edit);
+
+  const del=document.createElement("button");
+  del.type="button";
+  del.textContent="🗑️ ডিলিট";
+  del.className="delete";
+  del.onclick=()=>{
+   if(machines.some(m=>m.category===c)){
+    alert("এই ক্যাটাগরিতে মেশিন আছে। আগে মেশিনের ক্যাটাগরি পরিবর্তন করুন।");
+    return;
+   }
+   if(categories.length===1){
+    alert("অন্তত একটি ক্যাটাগরি রাখতে হবে।");
+    return;
+   }
+   if(confirm(c+" ক্যাটাগরি মুছবেন?")){
+    categories=categories.filter(x=>x!==c);
+    localStorage.setItem(CATKEY,JSON.stringify(categories));
+    renderCategories();
+   }
+  };
+  menu.appendChild(del);
+  row.appendChild(menu);
+  list.appendChild(row);
+ });
+}
+$("addCategory").onclick=()=>{
+ const name=$("newCategory").value.trim();
+ if(!name){alert("ক্যাটাগরির নাম লিখুন");return;}
+ if(categories.includes(name)){alert("এই ক্যাটাগরি আগে থেকেই আছে");return;}
+ categories.push(name);
+ localStorage.setItem(CATKEY,JSON.stringify(categories));
+ $("newCategory").value="";
+ renderCategories();
+ $("category").value=name;
+};
+
+
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(machines));
+ render();
+}
+
+function render(){
+ $("machineList").innerHTML="";
+ if(!machines.length){
+  $("machineList").innerHTML="<p>এখনো কোনো মেশিন যোগ করা হয়নি।</p>";
+  return;
+ }
+ machines.forEach((m,i)=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const title=document.createElement("h3");
+  title.textContent=m.adTitle||m.name;
+  div.appendChild(title);
+  if(m.photo){
+   const img=document.createElement("img");
+   img.src=m.photo;
+   div.appendChild(img);
+  }
+  const info=document.createElement("p");
+  info.textContent="ক্যাটাগরি: "+(m.category||"অন্যান্য মেশিন")+" | মডেল: "+(m.model||"")+" | দাম: "+(m.price||"")+" | লোকেশন: "+(m.location||"")+" | অবস্থা: "+(m.condition||"")+" | মাপ: "+(m.sizeX||"-")+" × "+(m.sizeY||"-")+" × "+(m.sizeZ||"-")+" mm | ওজন: "+(m.weight||"-")+" kg | RPM: "+(m.rpm||"-");
+  div.appendChild(info);
+  const detail=document.createElement("p");
+  detail.textContent=m.details;
+  div.appendChild(detail);
+  const ad=document.createElement("p");
+  ad.textContent=m.adText||"";
+  div.appendChild(ad);
+  if(m.videoUrl){
+   const video=document.createElement("a");
+   video.href=m.videoUrl;
+   video.textContent="ভিডিও দেখুন";
+   video.target="_blank";
+   video.rel="noopener";
+   div.appendChild(video);
+  }
+  const menu=document.createElement("details");
+  menu.style.textAlign="right";
+  menu.style.position="relative";
+
+  const dots=document.createElement("summary");
+  dots.textContent="⋮";
+  dots.style.cursor="pointer";
+  dots.style.fontSize="26px";
+  dots.style.fontWeight="bold";
+  menu.appendChild(dots);
+
+  const edit=document.createElement("button");
+  edit.textContent="✏️ এডিট";
+  edit.onclick=()=>editMachine(i);
+  menu.appendChild(edit);
+
+  const del=document.createElement("button");
+  del.textContent="🗑️ ডিলিট";
+  del.className="delete";
+  del.onclick=()=>{
+   if(confirm("এই মেশিনটি মুছে ফেলবেন?")){
+    machines.splice(i,1);save();
+   }
+  };
+  menu.appendChild(del);
+  div.appendChild(menu);
+  $("machineList").appendChild(div);
+ });
+}
+
+$("photo").addEventListener("change",()=>{
+ const file=$("photo").files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  alert("শুধু ছবির ফাইল দিন");return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>{
+   const canvas=document.createElement("canvas");
+   const scale=Math.min(1,900/Math.max(img.width,img.height));
+   canvas.width=Math.round(img.width*scale);
+   canvas.height=Math.round(img.height*scale);
+   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+   selectedPhoto=canvas.toDataURL("image/jpeg",0.7);
+  };
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+});
+
+function editMachine(i){
+ const m=machines[i];
+ editing=i;
+ $("name").value=m.name;
+ $("category").value=m.category||"অন্যান্য মেশিন";
+ $("model").value=m.model;
+ $("location").value=m.location||"";
+ $("condition").value=m.condition||"সম্পূর্ণ নতুন";
+ $("sizeX").value=m.sizeX||"";
+ $("sizeY").value=m.sizeY||"";
+ $("sizeZ").value=m.sizeZ||"";
+ $("weight").value=m.weight||"";
+ $("rpm").value=m.rpm||"";
+ $("videoUrl").value=m.videoUrl||"";
+ $("price").value=m.price;
+ $("adTitle").value=m.adTitle||"";
+ $("adText").value=m.adText||"";
+ $("details").value=m.details;
+ selectedPhoto=m.photo||"";
+ $("formTitle").textContent="মেশিনের তথ্য পরিবর্তন";
+ $("cancel").style.display="inline-block";
+ window.scrollTo(0,0);
+}
+
+$("cancel").onclick=()=>{
+ editing=null;
+ $("machineForm").reset();
+ $("category").value=categories[0];
+ selectedPhoto="";
+ $("formTitle").textContent="নতুন মেশিন যোগ করুন";
+ $("cancel").style.display="none";
+};
+
+$("machineForm").onsubmit=e=>{
+ e.preventDefault();
+ const m={
+  name:$("name").value.trim(),
+  model:$("model").value.trim(),
+  location:$("location").value.trim(),
+  condition:$("condition").value,
+  sizeX:$("sizeX").value.trim(),
+  sizeY:$("sizeY").value.trim(),
+  sizeZ:$("sizeZ").value.trim(),
+  weight:$("weight").value.trim(),
+  rpm:$("rpm").value.trim(),
+  videoUrl:$("videoUrl").value.trim(),
+  price:$("price").value.trim(),
+  adTitle:$("adTitle").value.trim(),
+  adText:$("adText").value.trim(),
+  details:$("details").value.trim(),
+  photo:selectedPhoto,
+  category:$("category").value
+ };
+ if(editing===null)machines.push(m);
+ else machines[editing]=m;
+ save();
+ $("machineForm").reset();
+ $("category").value=categories[0];
+ selectedPhoto="";
+ editing=null;
+ $("formTitle").textContent="নতুন মেশিন যোগ করুন";
+ $("cancel").style.display="none";
+ alert("মেশিন সেভ হয়েছে!");
+};
+
+localStorage.setItem(CATKEY,JSON.stringify(categories));
+renderCategories();
+render();
+
+$("showAdd").onclick=()=>{
+ document.querySelectorAll(".addPagePart").forEach(x=>x.style.display="");
+ $("machinesPage").style.display="none";
+ window.scrollTo(0,0);
+};
+$("showMachines").onclick=()=>{
+ document.querySelectorAll(".addPagePart").forEach(x=>x.style.display="none");
+ $("machinesPage").style.display="block";
+ render();
+ window.scrollTo(0,0);
+};
+const editIndex=new URLSearchParams(location.search).get("edit");
+if(editIndex!==null && machines[Number(editIndex)]) editMachine(Number(editIndex));
+</script>
+</body>
+</html>
+
++0
++

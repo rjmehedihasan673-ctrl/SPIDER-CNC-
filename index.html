@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIDER CNC | CNC Machine Solution</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
+header{background:#071b36;color:white;text-align:center;padding:28px 12px}
+.logo{font-size:34px;font-weight:bold}
+header p{color:#b9d5f5;margin-bottom:0}
+nav{background:#102d50;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
+.hero{padding:65px 20px;text-align:center;color:white;background:linear-gradient(120deg,#073b70,#0789b9)}
+.hero h1{font-size:32px}
+.hero p{font-size:18px;line-height:1.7}
+.btn{display:inline-block;background:#ffb51b;color:#17243a;padding:14px 25px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
+.section{padding:35px 16px;text-align:center}
+.section h2{font-size:27px;color:#0b3764}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1100px;margin:25px auto}
+.card{background:white;border-radius:14px;padding:22px;text-align:left;box-shadow:0 4px 18px #00000012}
+.machine{height:145px;background:linear-gradient(135deg,#dcecff,#b9d8f3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:65px}
+.card h3{color:#07558b}
+.card p{line-height:1.7;color:#46566b}
+.price{font-weight:bold;color:#087b50}
+.contact{background:#102d50;color:white;padding:35px 18px;text-align:center}
+.contact a{color:#ffcf54}
+footer{background:#071b36;color:white;text-align:center;padding:18px}
+
+/* SPIDER CNC BLACK & GOLD PREMIUM DESIGN */
+body {
+  background: #101010;
+  color: #eeeeee;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #080808;
+  border-bottom: 2px solid #c9a227;
+  padding: 32px 12px;
+}
+.logo {
+  color: #e4bd55;
+  font-size: 38px;
+  letter-spacing: 2px;
+}
+header p { color: #cccccc; }
+nav {
+  background: #171717;
+  border-bottom: 1px solid #8f7021;
+}
+nav a {
+  color: #e4bd55;
+  display: inline-block;
+  padding: 5px;
+}
+nav a:hover { color: white; }
+.hero {
+  background: linear-gradient(120deg, #080808, #29200b);
+  border-bottom: 1px solid #a9872b;
+  padding: 75px 20px;
+}
+.hero h1 { color: #f0cf70; }
+.hero p { color: #eeeeee; }
+.btn {
+  background: linear-gradient(135deg, #f1d477, #b58a20);
+  color: #111111;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.section h2 { color: #e4bd55; }
+.section > p { color: #cccccc; }
+.card {
+  background: #1b1b1b;
+  border: 1px solid #8f7021;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #00000080;
+  transition: transform .2s;
+}
+.card:hover { transform: translateY(-5px); }
+.card h3 { color: #e4bd55; }
+.card p { color: #dddddd; }
+.price { color: #f1d477; }
+.machine {
+  background: linear-gradient(135deg, #292929, #111111);
+  color: #e4bd55;
+}
+.contact {
+  background: #181818;
+  border-top: 2px solid #c9a227;
+}
+.contact a { color: #f1d477; }
+footer {
+  background: #080808;
+  color: #c9a227;
+  border-top: 1px solid #8f7021;
+}
+@media(max-width:600px) {
+  .logo { font-size: 29px; }
+  nav a { margin: 5px; font-size: 14px; }
+  .hero { padding: 45px 15px; }
+  .hero h1 { font-size: 26px; }
+  .products { padding: 0 10px; }
+}
+
+
+.product-photo{width:100%;height:175px;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:12px}
+#adminMachines .card{padding:14px;display:flex;flex-direction:column;gap:8px}
+#adminMachines .card h3{margin:4px 0;font-size:19px}
+#adminMachines .card p{margin:3px 0}
+#adminMachines .model{font-size:14px}
+#adminMachines .price{font-size:21px;font-weight:bold;color:#f1d477}
+#adminMachines details{background:#292929;padding:10px;border-radius:8px;color:#eee}
+#adminMachines summary{color:#f1d477;font-weight:bold;cursor:pointer}
+#adminMachines details p{white-space:pre-line;line-height:1.7;margin-top:10px}
+#adminMachines .btn{display:block;text-align:center}
+\n
+.category-menu{max-width:1200px;margin:14px auto;padding:12px;background:#fff;border:1px solid #e2c46b;border-radius:14px;box-shadow:0 3px 14px #00000012;display:flex;justify-content:center}
+.category-options{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.category-options button{background:#fff;color:#222;border:1px solid #d6ad45;padding:12px 20px;border-radius:30px;font-weight:bold;font-size:15px;cursor:pointer;margin:0;transition:.2s}
+.category-options button:hover,.category-options button.active{background:#d6ad45;color:#111;border-color:#c49a28;box-shadow:0 2px 7px #d6ad4566}
+\n
+/* HOME PAGE IMPROVEMENTS */
+.hero{padding:55px 18px}
+.hero h1{font-size:30px;line-height:1.5;max-width:750px;margin:0 auto 12px}
+.hero p{max-width:650px;margin:12px auto;line-height:1.8}
+.section{padding:30px 14px}
+.section h2{margin-bottom:8px}
+#adminMachines details{
+ background:transparent;
+ padding:0;
+ margin-top:8px;
+}
+#adminMachines summary{
+ display:inline-block;
+ list-style:none;
+ background:linear-gradient(135deg,#f1d477,#b58a20);
+ color:#111;
+ padding:8px 14px;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+#adminMachines summary::-webkit-details-marker{display:none}
+#adminMachines details p{
+ background:#292929;
+ padding:10px;
+ border-radius:8px;
+ font-size:14px;
+}
+#adminMachines .btn{
+ display:inline-block;
+ width:auto;
+ padding:10px 16px;
+ border-radius:22px;
+ font-size:14px;
+}
+@media(max-width:600px){
+ .hero h1{font-size:24px}
+ .hero p{font-size:15px}
+ #adminMachines{grid-template-columns:1fr}
+}
+\n
+.cover-banner{
+ width:100%;
+ overflow:hidden;
+ background:#080808;
+ text-align:center;
+}
+.cover-banner img{
+ display:block;
+ width:100%;
+ height:auto;
+ object-fit:contain;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🕷 SPIDER CNC</div>
+<p>CNC Solution for Better Tomorrow</p>
+</header>
+
+<nav class="top-nav">
+<button id="openSideMenu" type="button">☰ মেনু</button>
+<input id="machineSearch" type="search" placeholder="মেশিন খুঁজুন...">
+<a href="login.html">👤 লগইন</a>
+</nav>
+</div>
+
+<div id="sideMenuOverlay"></div>
+<aside id="sideMenu">
+  <div class="side-head">
+    <strong>🕷 SPIDER CNC</strong>
+    <button id="closeSideMenu" type="button">✕</button>
+  </div>
+  <div class="side-tabs">
+    <button class="side-tab active" data-tab="menuTab">মেনু</button>
+    <button class="side-tab" data-tab="categoryTab">ক্যাটাগরি</button>
+  </div>
+  <div id="menuTab" class="side-panel active">
+    <a href="#home">হোম</a>
+    <a href="#machines">সকল মেশিন</a>
+    <a href="#contact">যোগাযোগ</a>
+    <a href="login.html">লগইন</a>
+  </div>
+  <div id="categoryTab" class="side-panel">
+    <div id="sideCategoryOptions"></div>
+  </div>
+</aside>
+
+<section class="cover-banner"><img src="images/cover.webp" alt="SPIDER CNC Cover Photo"></section>
+<div id="categoryMenu" class="category-menu"><div id="categoryOptions" class="category-options"></div></div>
+<section class="image-slider-section" id="home">
+ <div class="image-slider">
+  <img class="slide active" src="images/slide1.png" alt="মাইক্রোস্কোপ গ্লাস স্লাইড">
+  <img class="slide" src="images/slide2.png" alt="মাইক্রোস্কোপ গ্লাস স্লাইড ও কভার স্লিপ">
+  <img class="slide" src="images/slide3.jpg" alt="লেজার মেশিন">
+  <button class="slide-arrow prev" type="button">❮</button>
+  <button class="slide-arrow next" type="button">❯</button>
+  <div class="slide-dots">
+   <button class="active" type="button"></button>
+   <button type="button"></button>
+   <button type="button"></button>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="machines">
+<h2>আমাদের মেশিনসমূহ</h2>
+<p>আপনার শিল্প ও ব্যবসার জন্য মানসম্মত মেশিনের বিশ্বস্ত ঠিকানা।</p>
+
+<div class="products">
+<div id="adminMachines" class="products"></div>
+
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>আমাদের সাথে যোগাযোগ করুন</h2><p>মেশিন কেনা, সার্ভিস ও টেকনিক্যাল সহযোগিতার জন্য যোগাযোগ করুন।</p>
+<p>📞 ফোন: 01745199184</p>
+<p>✉️ ইমেইল: <a href="mailto:rjmehedihasan673@gmail.com">rjmehedihasan673@gmail.com</a></p>
+<a class="btn" href="https://wa.me/8801745199184">WhatsApp-এ যোগাযোগ করুন</a>
+</section>
+
+<footer style="background:#080808;color:white;border-top:3px solid #d6a900;padding:25px 15px 0;margin-top:25px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-around;gap:25px;max-width:1200px;margin:auto;">
+<div style="min-width:210px;">
+<h2 style="color:#e6b51b;margin:0;">🕷 SPIDER CNC</h2>
+<p style="margin:5px 0;">CNC Solution for Better Tomorrow</p>
+<p>আমাদের সাথে থাকুন, এগিয়ে চলুন প্রযুক্তির পথে...</p>
+</div>
+<div style="min-width:190px;">
+<h3 style="color:#e6b51b;">📍 আমাদের ঠিকানা</h3>
+<p>ঢাকা নিউমার্কেট, কাঁটাবন ঢালে<br>অথবা কামরাঙ্গীরচর, ঢাকা</p>
+</div>
+<div style="min-width:190px;">
+<h3 style="color:#e6b51b;">✉ যোগাযোগ</h3>
+<p>rjmehedihasan673@gmail.com</p>
+</div>
+<div style="min-width:150px;">
+<h3 style="color:#e6b51b;">Follow Us</h3>
+<a href="https://www.facebook.com/share/1CaqfmMG2Q/" target="_blank" rel="noopener"
+style="display:inline-block;background:#1877f2;color:white;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:bold;">f Facebook Page</a>
+</div>
+</div>
+<div style="background:#d6a900;color:#111;text-align:center;padding:12px;margin:22px -15px 0;">
+© 2026 SPIDER CNC. All Rights Reserved. | CNC Machine Solution in Bangladesh
+</div>
+</footer>
+
+<script>
+(function(){
+ const box=document.getElementById("adminMachines");
+ if(!box)return;
+ const machines=JSON.parse(localStorage.getItem("spidercncMachines")||"[]");
+ machines.forEach(m=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.dataset.category=m.category||"অন্যান্য মেশিন";
+  if(m.photo){
+   const img=document.createElement("img");
+   img.src=m.photo;
+   img.alt=m.name||"মেশিন";
+   img.className="product-photo";
+   card.appendChild(img);
+  }
+  const title=document.createElement("h3");
+  title.textContent=m.adTitle||m.name||"মেশিন";
+  card.appendChild(title);
+  if(m.model){
+   const model=document.createElement("p");
+   model.className="model";
+   model.textContent="মডেল: "+m.model;
+   card.appendChild(model);
+  }
+  const price=document.createElement("p");
+  price.className="price";
+  price.textContent=m.price||"দাম জানতে যোগাযোগ করুন";
+  card.appendChild(price);
+  if(m.adText||m.details){
+   const more=document.createElement("details");
+   const summary=document.createElement("summary");
+   summary.textContent="বিস্তারিত দেখুন";
+   more.appendChild(summary);
+   const info=document.createElement("p");
+   info.textContent=[m.adText,m.details].filter(Boolean).join("\n\n");
+   more.appendChild(info);
+   card.appendChild(more);
+  }
+  const link=document.createElement("a");
+  link.className="btn";
+  link.href="https://wa.me/8801745199184?text="+encodeURIComponent((m.name||"মেশিন")+" সম্পর্কে জানতে চাই");
+  link.textContent="WhatsApp-এ অর্ডার করুন";
+  card.appendChild(link);
+  box.appendChild(card);
+ });
+
+ const saved=JSON.parse(localStorage.getItem("spidercncCategories")||"[]");
+ const cats=["সব মেশিন",...saved];
+ const staticCards=document.querySelectorAll(".section > .products > .card");
+ staticCards.forEach(card=>{
+  const h=card.querySelector("h3");
+  const name=h?h.textContent:"";
+  if(name.includes("THUNDER")||name.includes("Router"))card.dataset.category="CNC Router";
+  else if(name.includes("Laser"))card.dataset.category="CO₂ Laser Machine";
+  else if(name.includes("Glass"))card.dataset.category="Glass Cutting Machine";
+  else if(name.includes("VMC"))card.dataset.category="VMC Machine";
+  if(card.dataset.category&&!cats.includes(card.dataset.category))cats.push(card.dataset.category);
+ });
+
+ const options=document.getElementById("categoryOptions");
+ let activeCategory="সব মেশিন";
+ cats.forEach(cat=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=cat;
+  if(cat===activeCategory)b.classList.add("active");
+  b.onclick=()=>{
+   activeCategory=cat;
+   options.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.textContent===cat));
+   document.querySelectorAll("#adminMachines .card,.section > .products > .card").forEach(card=>{
+    card.style.display=(cat==="সব মেশিন"||card.dataset.category===cat)?"":"none";
+   });
+  };
+  options.appendChild(b);
+ });
+})();
+</script>
+
+<style>
+.image-slider-section{
+ width:100%;padding:0;margin:0;background:#fff;
+}
+.image-slider{
+ position:relative;width:100%;max-width:1200px;
+ margin:auto;overflow:hidden;background:#fff;
+ aspect-ratio:1/1;max-height:650px;
+}
+.image-slider .slide{
+ display:none;width:100%;height:100%;
+ object-fit:contain;background:#fff;
+}
+.image-slider .slide.active{display:block}
+.slide-arrow{
+ position:absolute;top:50%;transform:translateY(-50%);
+ background:#b58a20;color:#fff;border:0;
+ border-radius:50%;width:42px;height:42px;
+ font-size:20px;opacity:.9;cursor:pointer;
+}
+.slide-arrow.prev{left:12px}
+.slide-arrow.next{right:12px}
+.slide-dots{
+ position:absolute;bottom:12px;left:0;right:0;
+ display:flex;justify-content:center;gap:10px;
+}
+.slide-dots button{
+ width:11px;height:11px;border:0;border-radius:50%;
+ background:#bbb;padding:0;
+}
+.slide-dots button.active{background:#d6ad45}
+@media(max-width:600px){
+ .image-slider{aspect-ratio:1/1;max-height:none}
+ .slide-arrow{width:34px;height:34px;font-size:16px}
+}
+</style>
+<script>
+(function(){
+ const slides=[...document.querySelectorAll(".image-slider .slide")];
+ const dots=[...document.querySelectorAll(".slide-dots button")];
+ if(!slides.length)return;
+ let current=0;
+ function show(i){
+  current=(i+slides.length)%slides.length;
+  slides.forEach((s,n)=>s.classList.toggle("active",n===current));
+  dots.forEach((d,n)=>d.classList.toggle("active",n===current));
+ }
+ document.querySelector(".slide-arrow.prev").addEventListener("click",()=>show(current-1));
+ document.querySelector(".slide-arrow.next").addEventListener("click",()=>show(current+1));
+ dots.forEach((d,n)=>d.addEventListener("click",()=>show(n)));
+ setInterval(()=>show(current+1),4000);
+})();
+</script>
+
+</body>
+</html>
+
+<style>
+/* SPIDER CNC WHITE & GOLD HOME DESIGN */
+body{background:#fff!important;color:#222!important}
+header{background:#fff!important;color:#222!important;border-bottom:2px solid #d6ad45!important}
+.logo{color:#b58a20!important}
+header p{color:#555!important}
+nav{background:#fff!important;border-bottom:1px solid #e2c46b!important}
+nav a{color:#9b7417!important}
+.hero{background:#fff!important;color:#222!important;border-bottom:1px solid #e2c46b!important}
+.hero h1{color:#a77c16!important}
+.hero p{color:#444!important}
+.section{background:#fff!important;color:#222!important}
+.section h2{color:#a77c16!important}
+.section>p{color:#555!important}
+.card{background:#fff!important;color:#222!important;border:1px solid #dfc16b!important;box-shadow:0 4px 16px #00000012!important}
+.card h3{color:#a77c16!important}
+.card p{color:#444!important}
+.price{color:#a77c16!important}
+.machine{background:#fff!important;color:#a77c16!important;border:1px solid #ead9a8!important}
+.product-photo{background:#fff!important;border:1px solid #eee!important}
+.btn{background:linear-gradient(135deg,#f1d477,#c49a28)!important;color:#171717!important}
+.contact{background:#fff!important;color:#222!important;border-top:2px solid #d6ad45!important}
+.contact a{color:#a77c16!important}
+footer{background:#fff!important;color:#a77c16!important;border-top:1px solid #dfc16b!important}
+.category-menu{background:#fff!important}
+.category-options button{background:#fff!important;color:#8a6714!important;border:1px solid #d6ad45!important}
+.category-options button.active,.category-options button:hover{background:#d6ad45!important;color:#111!important}
+</style>
+
+<style>
+/* SPIDER CNC HORIZONTAL CATEGORY DESIGN */
+.category-menu{
+  overflow-x:auto!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  padding:10px 12px!important;
+}
+.category-menu::-webkit-scrollbar{
+  display:none;
+}
+.category-options{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  justify-content:flex-start!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  gap:10px!important;
+}
+.category-options button{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  padding:11px 20px!important;
+  border-radius:30px!important;
+}
+</style>
+
+<style>
+/* SPIDER CNC PRODUCT CARDS - FINAL DESIGN */
+.section > .products{
+  display:block!important;
+  max-width:1400px!important;
+  margin:25px auto!important;
+  padding:0 14px!important;
+}
+#adminMachines{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:18px!important;
+  width:100%!important;
+}
+#adminMachines .card{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  padding:14px!important;
+  background:#fff!important;
+  color:#222!important;
+  border:1px solid #dfc16b!important;
+  border-radius:14px!important;
+  box-shadow:0 4px 14px #00000012!important;
+  text-align:left!important;
+}
+#adminMachines .product-photo{
+  width:100%!important;
+  height:190px!important;
+  object-fit:contain!important;
+  background:#fff!important;
+  margin-bottom:12px!important;
+}
+#adminMachines .card h3{
+  font-size:17px!important;
+  color:#987015!important;
+  line-height:1.5!important;
+}
+#adminMachines .card p{
+  font-size:14px!important;
+  color:#444!important;
+  line-height:1.6!important;
+}
+#adminMachines .card .price{
+  font-size:19px!important;
+  font-weight:bold!important;
+  color:#a77c16!important;
+}
+#adminMachines details{
+  background:#fffaf0!important;
+  color:#333!important;
+  border:1px solid #ead9a8!important;
+  padding:10px!important;
+}
+#adminMachines summary{
+  color:#987015!important;
+}
+#adminMachines .btn{
+  display:block!important;
+  text-align:center!important;
+  font-size:13px!important;
+  padding:12px 8px!important;
+  margin-top:auto!important;
+}
+@media(max-width:950px){
+  #adminMachines{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:600px){
+  #adminMachines{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  #adminMachines .card{
+    padding:10px!important;
+  }
+  #adminMachines .product-photo{
+    height:155px!important;
+  }
+  #adminMachines .card h3{
+    font-size:15px!important;
+  }
+}
+</style>
+
+<style>
+/* SPIDER CNC DETAILS DESIGN */
+#adminMachines details{
+  background:#fffdf7!important;
+  border:1px solid #d6ad45!important;
+  border-radius:10px!important;
+  padding:12px!important;
+  margin:10px 0!important;
+  color:#333!important;
+}
+#adminMachines details summary{
+  color:#987015!important;
+  font-size:14px!important;
+  font-weight:bold!important;
+  padding:5px!important;
+  cursor:pointer!important;
+}
+#adminMachines details p{
+  color:#444!important;
+  font-size:14px!important;
+  line-height:1.9!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  margin:12px 0 4px!important;
+  padding:12px!important;
+  background:#fff!important;
+  border-left:3px solid #d6ad45!important;
+  border-radius:5px!important;
+}
+</style>
+
+<style>
+#adminMachines details{
+  background:#fffdf7!important;
+  border:1px solid #d6ad45!important;
+  border-radius:12px!important;
+  padding:10px!important;
+  margin:10px 0!important;
+}
+#adminMachines details summary{
+  color:#987015!important;
+  font-size:14px!important;
+  font-weight:bold!important;
+  padding:7px!important;
+}
+#adminMachines details p{
+  max-height:190px!important;
+  overflow-y:auto!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  background:#fff!important;
+  color:#333!important;
+  font-size:13px!important;
+  line-height:1.65!important;
+  padding:10px!important;
+  margin:8px 0 0!important;
+  border-left:3px solid #d6ad45!important;
+  border-radius:6px!important;
+}
+</style>
+
+<style>
+/* SPIDER CNC PREMIUM MACHINE CARD */
+#adminMachines .card{
+ background:#fff!important;
+ border:1px solid #e5d5a5!important;
+ border-radius:16px!important;
+ padding:15px!important;
+ box-shadow:0 5px 20px rgba(0,0,0,.08)!important;
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+ overflow:hidden;
+}
+#adminMachines .product-photo{
+ width:100%!important;
+ height:190px!important;
+ object-fit:contain!important;
+ background:#fafafa!important;
+ border-radius:12px!important;
+ border:1px solid #eee!important;
+}
+#adminMachines .card h3{
+ color:#8d6817!important;
+ font-size:19px!important;
+ margin:8px 0 2px!important;
+ line-height:1.5;
+}
+#adminMachines .card .model{
+ color:#777!important;
+ font-size:13px!important;
+}
+#adminMachines .card .price{
+ color:#a77c16!important;
+ font-size:21px!important;
+ font-weight:800!important;
+ border-top:1px solid #eee;
+ padding-top:10px;
+}
+#adminMachines details{
+ background:#fffaf0!important;
+ border:1px solid #ead9a8!important;
+ border-radius:10px!important;
+ padding:11px!important;
+}
+#adminMachines summary{
+ color:#987018!important;
+ font-weight:bold!important;
+ cursor:pointer;
+ list-style:none;
+}
+#adminMachines summary:after{
+ content:"＋";
+ float:right;
+}
+#adminMachines details[open] summary:after{
+ content:"−";
+}
+#adminMachines details p{
+ color:#444!important;
+ font-size:14px!important;
+ line-height:1.8!important;
+ white-space:pre-line;
+}
+#adminMachines .btn{
+ display:block!important;
+ width:100%;
+ text-align:center;
+ background:linear-gradient(135deg,#f5df9b,#c49a35)!important;
+ color:#222!important;
+ border-radius:10px!important;
+ padding:13px!important;
+ font-weight:bold!important;
+ text-decoration:none!important;
+}
+#adminMachines .btn:hover{
+ opacity:.85;
+}
+</style>
+
+
+<style>
+/* TWO MACHINES SIDE BY SIDE */
+#adminMachines,
+.products{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;
+ padding:10px!important;
+ align-items:stretch;
+}
+#adminMachines .card{
+ min-width:0!important;
+ padding:9px!important;
+}
+#adminMachines .product-photo{
+ height:125px!important;
+}
+#adminMachines .card h3{
+ font-size:15px!important;
+ line-height:1.4!important;
+}
+#adminMachines .card .price{
+ font-size:17px!important;
+}
+#adminMachines .btn{
+ font-size:12px!important;
+ padding:10px 5px!important;
+}
+@media(max-width:600px){
+ #adminMachines,.products{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+ }
+}
+</style>
+
+
+<style>
+/* SPIDER CNC BIG TWO MACHINE CARDS */
+#adminMachines{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:16px!important;
+ width:100%!important;
+ max-width:1100px!important;
+ margin:20px auto!important;
+ padding:12px!important;
+}
+#adminMachines .card{
+ width:100%!important;
+ min-width:0!important;
+ padding:14px!important;
+ border-radius:16px!important;
+}
+#adminMachines .product-photo{
+ width:100%!important;
+ height:190px!important;
+ object-fit:contain!important;
+}
+#adminMachines .card h3{
+ font-size:18px!important;
+ text-align:center!important;
+}
+#adminMachines .card .model{
+ text-align:center!important;
+}
+#adminMachines .card .price{
+ font-size:21px!important;
+ text-align:center!important;
+}
+#adminMachines details,
+#adminMachines .btn{
+ display:none!important;
+}
+@media(max-width:600px){
+ #adminMachines{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  padding:8px!important;
+ }
+ #adminMachines .card{
+  padding:10px!important;
+ }
+ #adminMachines .product-photo{
+  height:155px!important;
+ }
+ #adminMachines .card h3{
+  font-size:16px!important;
+ }
+ #adminMachines .card .price{
+  font-size:19px!important;
+ }
+}
+</style>
+
+
+<style>
+#adminMachines .card{
+ padding:5px!important;
+}
+#adminMachines .product-photo{
+ width:100%!important;
+ height:230px!important;
+ object-fit:cover!important;
+ margin:0!important;
+ border:0!important;
+ background:#fff!important;
+}
+#adminMachines .card h3{
+ font-size:16px!important;
+ margin:8px 0!important;
+}
+#adminMachines .card .price{
+ font-size:20px!important;
+}
+</style>
+
+
+<style>
+/* SPIDER CNC SHOP STYLE MACHINE GALLERY */
+#adminMachines{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:14px!important;
+  width:100%!important;
+}
+#adminMachines .card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  text-align:center!important;
+  background:#fff!important;
+  border:1px solid #eee!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  padding:12px 10px!important;
+  min-width:0!important;
+}
+#adminMachines .product-photo{
+  display:block!important;
+  width:100%!important;
+  height:190px!important;
+  object-fit:contain!important;
+  background:#fff!important;
+  border-radius:6px!important;
+  margin:0 auto 12px!important;
+}
+#adminMachines .card h3{
+  color:#333!important;
+  font-size:17px!important;
+  font-weight:500!important;
+  line-height:1.4!important;
+  margin:8px 0!important;
+  text-align:center!important;
+}
+#adminMachines .card .model{
+  display:none!important;
+}
+#adminMachines .card .price{
+  color:#d6a52a!important;
+  font-size:19px!important;
+  font-weight:600!important;
+  text-align:center!important;
+  margin:5px 0 10px!important;
+}
+#adminMachines details{
+  width:100%!important;
+  text-align:left!important;
+  margin-top:5px!important;
+}
+#adminMachines details summary{
+  text-align:center!important;
+  font-size:13px!important;
+}
+#adminMachines details p{
+  text-align:left!important;
+}
+#adminMachines .card .btn{
+  font-size:12px!important;
+  padding:9px 5px!important;
+  margin-top:8px!important;
+}
+@media(max-width:950px){
+  #adminMachines{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:600px){
+  #adminMachines{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  #adminMachines .card{
+    padding:8px!important;
+  }
+  #adminMachines .product-photo{
+    height:155px!important;
+  }
+  #adminMachines .card h3{
+    font-size:15px!important;
+  }
+  #adminMachines .card .price{
+    font-size:17px!important;
+  }
+}
+</style>
+
+<style>
+/* SPIDER CNC COMPACT PRODUCT CARDS */
+#adminMachines .card{
+  min-height:0!important;
+  height:auto!important;
+  padding:10px!important;
+  justify-content:flex-start!important;
+}
+#adminMachines .product-photo{
+  width:100%!important;
+  height:140px!important;
+  object-fit:contain!important;
+  margin:0 auto 5px!important;
+}
+#adminMachines .card h3{
+  margin:5px 0!important;
+  min-height:48px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#adminMachines .card .price{
+  margin:5px 0 8px!important;
+  padding:0!important;
+}
+#adminMachines details{
+  margin:4px 0!important;
+}
+#adminMachines .card .btn{
+  margin:5px 0 0!important;
+}
+@media(max-width:600px){
+  #adminMachines .product-photo{
+    height:135px!important;
+  }
+  #adminMachines .card h3{
+    min-height:44px!important;
+    font-size:14px!important;
+  }
+}
+</style>
+
+<style>
+/* BIGGER MACHINE CARDS */
+#adminMachines{
+  gap:8px!important;
+  width:100%!important;
+}
+#adminMachines .card{
+  width:100%!important;
+  padding:8px!important;
+  border-radius:12px!important;
+}
+#adminMachines .product-photo{
+  height:210px!important;
+  width:100%!important;
+  object-fit:contain!important;
+  margin:0 auto 5px!important;
+}
+#adminMachines .card h3{
+  font-size:17px!important;
+  min-height:45px!important;
+  margin:5px 0!important;
+}
+#adminMachines .card .price{
+  font-size:21px!important;
+  margin:5px 0 8px!important;
+}
+@media(max-width:600px){
+  #adminMachines{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  #adminMachines .card{
+    padding:7px!important;
+  }
+  #adminMachines .product-photo{
+    height:175px!important;
+  }
+  #adminMachines .card h3{
+    font-size:15px!important;
+  }
+  #adminMachines .card .price{
+    font-size:19px!important;
+  }
+  #adminMachines .card:last-child:nth-child(odd){
+    grid-column:1/-1!important;
+    width:75%!important;
+    justify-self:center!important;
+  }
+}
+</style>
+
+<style>
+/* SPIDER CNC MACHINE POPUP */
+#adminMachines .card details{display:none!important}
+#spiderMachineModal{
+  display:none;position:fixed;inset:0;z-index:99999;
+  background:#0009;align-items:center;justify-content:center;
+  padding:15px;
+}
+#spiderMachineModal.show{display:flex}
+#spiderMachineModal .popup{
+  position:relative;background:#fff;color:#222;
+  width:100%;max-width:520px;max-height:90vh;
+  overflow-y:auto;border-radius:16px;padding:18px;
+  box-shadow:0 10px 40px #0005;
+}
+#spiderMachineModal .close{
+  position:absolute;right:12px;top:10px;
+  width:38px;height:38px;border:0;border-radius:50%;
+  background:#173b65;color:white;font-size:25px;cursor:pointer;
+}
+#spiderMachineModal .popup-img{
+  width:100%;height:240px;object-fit:contain;
+  background:#fff;border-radius:10px;
+}
+#spiderMachineModal h2{
+  text-align:center;color:#173b65;font-size:22px;
+  margin:12px 35px 8px;
+}
+#spiderMachineModal .popup-price{
+  text-align:center;color:#b58a20;font-size:25px;
+  font-weight:bold;margin:8px 0 15px;
+}
+#spiderMachineModal .spec-title{
+  color:#987015;font-weight:bold;border-bottom:2px solid #d6ad45;
+  padding:8px 0;margin-top:10px;
+}
+#spiderMachineModal .spec-row{
+  display:grid;grid-template-columns:38% 62%;
+  border-bottom:1px solid #eee;padding:10px 5px;
+  font-size:14px;line-height:1.6;overflow-wrap:anywhere;
+}
+#spiderMachineModal .spec-row span:first-child{
+  color:#987015;font-weight:bold;padding-right:8px;
+}
+#spiderMachineModal .order-btn{
+  display:block;background:#16a34a;color:white;
+  text-align:center;text-decoration:none;font-weight:bold;
+  padding:14px;border-radius:10px;margin-top:18px;
+}
+</style>
+
+<div id="spiderMachineModal">
+  <div class="popup">
+    <button class="close" type="button" aria-label="বন্ধ করুন">×</button>
+    <img class="popup-img" alt="মেশিন">
+    <h2></h2>
+    <div class="popup-price"></div>
+    <div class="spec-title">মেশিনের বিস্তারিত তথ্য</div>
+    <div class="spec-list"></div>
+    <a class="order-btn" target="_blank">WhatsApp-এ অর্ডার করুন</a>
+  </div>
+</div>
+
+<script>
+(function(){
+ const box=document.getElementById("adminMachines");
+ const modal=document.getElementById("spiderMachineModal");
+ if(!box||!modal)return;
+
+ const close=()=>modal.classList.remove("show");
+ modal.querySelector(".close").addEventListener("click",close);
+ modal.addEventListener("click",e=>{if(e.target===modal)close();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+
+ box.addEventListener("click",function(e){
+   if(e.target.closest("a"))return;
+   const card=e.target.closest(".card");
+   if(!card)return;
+
+   const img=card.querySelector(".product-photo");
+   const name=card.querySelector("h3");
+   const price=card.querySelector(".price");
+   const model=card.querySelector(".model");
+   const details=card.querySelector("details p");
+   const order=card.querySelector("a.btn");
+
+   modal.querySelector(".popup-img").src=img?img.src:"";
+   modal.querySelector(".popup-img").style.display=img?"block":"none";
+   modal.querySelector("h2").textContent=name?name.textContent:"মেশিন";
+   modal.querySelector(".popup-price").textContent=price?price.textContent:"দাম জানতে যোগাযোগ করুন";
+   modal.querySelector(".spec-list").replaceChildren();
+
+   const rows=[];
+   if(model)rows.push(["মডেল",model.textContent.replace(/^মডেল:\s*/,"")]);
+   const raw=details?details.textContent.trim():"";
+   raw.split(/\n+/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
+     const match=line.match(/^([^:：]+)\s*[:：]\s*(.+)$/);
+     if(match)rows.push([match[1].trim(),match[2].trim()]);
+     else rows.push(["বিবরণ",line]);
+   });
+
+   rows.forEach(([label,value])=>{
+     const row=document.createElement("div");
+     row.className="spec-row";
+     const a=document.createElement("span");
+     const b=document.createElement("span");
+     a.textContent=label;b.textContent=value;
+     row.append(a,b);
+     modal.querySelector(".spec-list").appendChild(row);
+   });
+
+   modal.querySelector(".order-btn").href=order?order.href:
+     "https://wa.me/8801745199184?text="+encodeURIComponent((name?name.textContent:"মেশিন")+" সম্পর্কে জানতে চাই");
+   modal.classList.add("show");
+ });
+})();
+</script>
+
+<style>
+/* SPIDER CNC BANGLA SIDE MENU */
+.top-nav{
+ background:#fff!important;color:#222!important;
+ border-bottom:1px solid #d6ad45;
+ display:flex;align-items:center;justify-content:center;
+ gap:12px;padding:12px!important;flex-wrap:wrap;
+}
+.top-nav button{
+ background:linear-gradient(135deg,#f1d477,#b58a20);
+ color:#111;border:0;padding:11px 17px;border-radius:8px;
+ font-weight:bold;font-size:15px;cursor:pointer;
+}
+.top-nav input{
+ width:min(55%,350px);padding:12px;border:1px solid #d6ad45;
+ border-radius:8px;font-size:15px;
+}
+.top-nav a{color:#9b741b!important}
+#sideMenuOverlay{
+ display:none;position:fixed;inset:0;background:#0009;
+ z-index:9998;
+}
+#sideMenu{
+ position:fixed;top:0;left:0;width: min(320px,85vw);
+ height:100vh;background:#fff;color:#222;z-index:9999;
+ transform:translateX(-110%);transition:transform .25s;
+ box-shadow:5px 0 25px #0003;overflow-y:auto;
+ padding:18px;
+}
+#sideMenu.open{transform:translateX(0)}
+#sideMenuOverlay.show{display:block}
+.side-head{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:8px 0 18px;border-bottom:2px solid #d6ad45;
+ color:#9b741b;font-size:20px;
+}
+.side-head button{
+ border:0;background:#f4e7bd;border-radius:7px;
+ padding:8px 12px;font-size:18px;
+}
+.side-tabs{display:flex;gap:8px;margin:18px 0}
+.side-tab{
+ flex:1;padding:11px;border:1px solid #d6ad45;
+ background:#fff;border-radius:8px;font-weight:bold;
+}
+.side-tab.active{background:#d6ad45;color:#111}
+.side-panel{display:none}
+.side-panel.active{display:block}
+.side-panel a,.side-panel #sideCategoryOptions button{
+ display:block;width:100%;text-align:left;padding:13px 12px;
+ margin:7px 0;background:#fff;color:#222;
+ border:1px solid #eee;border-left:3px solid #d6ad45;
+ border-radius:7px;text-decoration:none;font-size:15px;
+ font-weight:bold;
+}
+#sideCategoryOptions button{cursor:pointer}
+@media(max-width:600px){
+ .top-nav{justify-content:space-between}
+ .top-nav input{width:calc(100% - 105px);flex:1}
+ .top-nav a{font-size:14px}
+}
+</style>
+
+<script>
+(function(){
+ const menu=document.getElementById("sideMenu");
+ const overlay=document.getElementById("sideMenuOverlay");
+ const open=document.getElementById("openSideMenu");
+ const close=document.getElementById("closeSideMenu");
+
+ function showMenu(){menu.classList.add("open");overlay.classList.add("show")}
+ function hideMenu(){menu.classList.remove("open");overlay.classList.remove("show")}
+
+ open.addEventListener("click",showMenu);
+ close.addEventListener("click",hideMenu);
+ overlay.addEventListener("click",hideMenu);
+
+ document.querySelectorAll(".side-tab").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   document.querySelectorAll(".side-tab").forEach(x=>x.classList.remove("active"));
+   document.querySelectorAll(".side-panel").forEach(x=>x.classList.remove("active"));
+   btn.classList.add("active");
+   document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+ });
+
+ menu.querySelectorAll(".side-panel a").forEach(a=>{
+  a.addEventListener("click",hideMenu);
+ });
+
+ const original=document.getElementById("categoryOptions");
+ const side=document.getElementById("sideCategoryOptions");
+ if(original && side){
+  const observer=new MutationObserver(()=>{
+   side.innerHTML="";
+   original.querySelectorAll("button").forEach(source=>{
+    const b=document.createElement("button");
+    b.textContent=source.textContent;
+    b.addEventListener("click",()=>{
+     source.click();
+     hideMenu();
+    });
+    side.appendChild(b);
+   });
+  });
+  observer.observe(original,{childList:true,subtree:true});
+  original.querySelectorAll("button").forEach(source=>{
+   const b=document.createElement("button");
+   b.textContent=source.textContent;
+   b.addEventListener("click",()=>{source.click();hideMenu()});
+   side.appendChild(b);
+  });
+ }
+
+ const search=document.getElementById("machineSearch");
+ search.addEventListener("input",()=>{
+  const q=search.value.trim().toLowerCase();
+  document.querySelectorAll("#adminMachines .card").forEach(card=>{
+   card.style.display=card.innerText.toLowerCase().includes(q)?"":"none";
+  });
+ });
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hideMenu()});
+})();
+</script>
